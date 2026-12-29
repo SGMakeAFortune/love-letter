@@ -337,18 +337,12 @@ $("#again").onclick = () => transition(() => show(paper), "back");
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && home.hidden) transition(() => show(home), "back");
 });
-function answer(yes) {
-  $("#result .label").textContent = yes ? "2027 · YOU & ME" : "TAKE YOUR TIME";
-  $("#result h2").textContent = yes ? "好想快点见到你。" : "慢慢来，没关系。";
-  $("#result p").textContent = yes
-    ? "点一点夜空，放一场只属于我们的烟花。"
-    : "机票是我自己决定买的。你可以慢慢想，也可以不见面。";
-  $("#ticket").hidden = $("#save").hidden = !yes;
+function sweetEnding() {
   const chosen = plans[plan] ?? ["见面那天", "一起走走，聊聊沿途的小事"];
   $("#ticket h3").textContent = chosen[0];
   $("#ticket span").textContent = chosen[1];
   show(result);
-  if (yes && !reduced) {
+  if (!reduced) {
     burst(innerWidth * 0.5, innerHeight * 0.24, true);
     showTimer = setInterval(
       () =>
@@ -361,7 +355,7 @@ function answer(yes) {
     );
   }
 }
-$("#yes").onclick = () => transition(() => answer(true));
+$("#yes").onclick = () => transition(sweetEnding);
 const later = $("#later");
 const pleas = [
   "让我想想",
@@ -426,7 +420,7 @@ function placeLater() {
 window.addEventListener("resize", placeLater);
 paper.addEventListener("scroll", placeLater, { passive: true });
 later.onclick = () => {
-  if (chaseStep === pleas.length - 1) return transition(() => answer(true));
+  if (chaseStep === pleas.length - 1) return transition(sweetEnding);
   const from = later.getBoundingClientRect();
   later.getAnimations().forEach((a) => a.cancel());
   const i = ++chaseStep;
@@ -458,7 +452,6 @@ later.onclick = () => {
     );
   }
 };
-$("#pauseReply").onclick = () => transition(() => answer(false));
 const full = $("#full");
 full.hidden = !document.fullscreenEnabled;
 full.onclick = async () => {

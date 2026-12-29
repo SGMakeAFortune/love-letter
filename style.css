@@ -1150,16 +1150,6 @@ body.ending:has(#midnight:not([hidden])) .veil {
 #later:hover span {
   background: #ffeced;
 }
-#pauseReply {
-  display: flex;
-  margin: 0 auto;
-  min-height: 36px;
-  color: #805365;
-  font-size: 14px;
-  letter-spacing: 2px;
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
 @media (max-width: 370px) {
   #yes,
   #later {

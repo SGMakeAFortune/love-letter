@@ -8,7 +8,7 @@ const css = read("style.css")
   .replace("url(sunset.png)", inline("sunset.png"));
 const html = read("index.html")
   .replace(
-    '<link rel="stylesheet" href="style.css">',
+    /<link rel="stylesheet" href="style\.css"\s*\/?>/,
     () => "<style>" + css + "</style>",
   )
   .replace('<script src="letter.js" defer></script>', "")
