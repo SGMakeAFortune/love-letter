@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>尹先生和谭女士的 2027 · 心动邮局</title>
+<link rel="stylesheet" href="style.css">
+<script src="letter.js" defer></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="mail" viewBox="0 0 32 28"><rect x="2" y="5" width="28" height="20" rx="4"/><path d="m3 7 13 10 13-10M3 23l9-9m17 9-9-9"/><path fill="currentColor" stroke="none" d="M16 20C4 13 14 9 16 13c2-4 12 0 0 7"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-2 5 7-1 12 6c5-7 14-1 9 6Z"/></symbol>
+</svg>
+<div class="sky"></div>
+<div class="veil"></div>
+<canvas aria-hidden="true"></canvas>
+<header>
+<div class="brand"><svg><use href="#mail"/></svg>心动邮局</div>
+<div class="tools">
+
+<button id="full" aria-label="切换全屏" title="切换全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+</div>
+</header>
+<main id="home">
+<div class="intro">
+<div class="label">2027　·　尹先生 亲笔</div>
+<h1>写给谭女士<svg viewBox="0 0 68 62"><path d="M21 53C-5 8 22-2 26 26 48-9 80 5 22 53L9 61"/></svg></h1>
+<p>这封新年情书，藏着一句话。<br>这一次，我想当面说给你听。</p>
+<button class="primary" id="open"><svg><use href="#mail"/></svg>拆开这封信<svg class="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button>
+</div>
+<button id="seal" aria-label="打开信封"></button>
+</main>
+<template id="flightCard">
+<div class="flight">
+<small>心 动 邮 局　 /　 AIR MAIL</small>
+<svg viewBox="0 0 300 100" aria-hidden="true">
+<path stroke-dasharray="3 6" d="M18 81Q150 -38 282 81"/>
+<circle cx="18" cy="81" r="4"/><circle cx="282" cy="81" r="4"/>
+<g class="plane"><path fill="currentColor" stroke="none" d="M-23 -1L-26 -10L-21 -10L-14 -4L-4 -4L-12 -22L-6 -22L8 -4L21 -3Q31 0 21 3L8 4L-6 22L-12 22L-4 4L-14 4L-21 10L-26 10Z"/></g>
+</svg>
+<div><span>尹先生出发</span><span>谭女士的城市</span></div>
+<b>01 / 08</b>
+<small>2027 年 1 月 8 日出发</small>
+</div>
+</template>
+<section id="story" hidden aria-label="信里的故事">
+<button class="close" aria-label="回到封面">×</button>
+<div class="spread">
+<div class="picture"><div class="art"></div><div id="caption"></div></div>
+<div class="copy">
+<div id="chapter"></div>
+<h2 tabindex="-1"></h2>
+<div id="lines" aria-live="polite"></div>
+<div id="actions"></div>
+<nav><button id="back">← 上一页</button><span id="progress"></span><button id="skip">直接读信</button></nav>
+</div></div>
+</section>
+<section id="midnight" hidden aria-label="新年烟花">
+<button class="close" aria-label="回到封面">×</button>
+<div class="label">HAPPY NEW YEAR</div>
+<div id="year" aria-live="polite">2027</div>
+<div id="greeting">
+<h2>谭女士，新年快乐！</h2>
+<p>隔着屏幕，烟花总是小了一点。<br>今年，我想把手机收进口袋，<br>和你并肩站着，一起抬头看。</p>
+<button class="primary" id="revealFlight">打开新年的第一份惊喜 →</button>
+</div>
+<button id="skipCount">跳过倒数</button>
+</section>
+<section id="paper" hidden aria-label="情书">
+<button class="close" aria-label="收起信纸">×</button>
+<button id="previous">← 上一页</button><div class="label">DEAR YOU</div>
+<h2>亲爱的谭女士，</h2>
+<div id="words">
+<p>新年快乐！我买好了 2027 年 1 月 8 日的机票，想飞去见你。</p>
+<p>买完票以后，我在心里排练了好几遍，见到你时第一句要说什么。可我猜，到时候我大概只会傻笑着说一句「嗨」。</p>
+<p>所以，先把最想说的那句话写在这里。等见了面，我还想看着你的眼睛，再说一遍。</p>
+</div>
+<strong>我喜欢你。</strong>
+<p id="invite"></p>
+<div class="signature">想见你的尹先生</div>
+<div class="choices"><button id="yes" class="primary"><svg><use href="#heart"/></svg>我也喜欢你</button><button id="later" aria-live="polite"><span>让我想想</span></button></div>
+<button id="pauseReply">先不回答</button>
+</section>
+<section id="result" hidden>
+<div class="label"></div><h2></h2><p></p>
+<div id="ticket" hidden><small>尹先生 ♡ 谭女士　·　双人票</small><h3></h3><span></span><div>2027 年 1 月 8 日出发<span class="separator">　·　</span>见面时间一起定</div></div>
+<button id="save">保存双人票</button><button id="again">再读一次</button><button id="restart">回到封面</button>
+</section>
+
+</body>
+</html>
+
